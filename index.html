@@ -22,4 +22,267 @@
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55}
-body::before{content:"";position:
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--hero-bg)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.15}
+h3{font-size:1.1rem}
+p{margin:0}
+a{color:inherit}
+.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.09em;font-weight:600;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border:0;border-radius:999px;padding:.8rem 1.3rem;font:600 .95rem var(--body);cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-ghost{background:transparent;color:var(--hero-fg);box-shadow:inset 0 0 0 1.5px var(--hero-muted)}
+.btn-brand{background:var(--brand);color:var(--brand-ink)}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hero-bg);color:var(--hero-fg)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.75rem}
+.logo{font-family:var(--display);font-weight:700;font-size:1.25rem;display:flex;align-items:center;gap:.5rem;text-decoration:none}
+.logo .dot{width:26px;height:26px;border-radius:8px;background:var(--accent);display:grid;place-items:center;font-size:.85rem;color:#fff}
+nav.links{display:flex;gap:1.4rem;font-size:.92rem}
+nav.links a{text-decoration:none;color:var(--hero-muted)}
+nav.links a:hover{color:var(--hero-fg)}
+@media (max-width:820px){nav.links{display:none}}
+header.top .btn{padding:.55rem 1rem;font-size:.85rem}
+
+/* hero */
+.hero{background:var(--hero-bg);color:var(--hero-fg)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding-block:3.5rem 4rem}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.08}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{color:var(--hero-muted);font-size:1.1rem;margin-top:1.1rem;max-width:34rem}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
+.hero .fine{margin-top:1rem;font-size:.82rem;color:var(--hero-muted)}
+.student{background:var(--hero-card);border-radius:20px;padding:1.4rem;display:grid;gap:1rem;min-width:0}
+.student .row{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.student .who{font-weight:600}
+.student .tag{font-size:.75rem;background:rgba(255,255,255,.12);padding:.25rem .6rem;border-radius:999px;color:var(--hero-muted)}
+.meter{height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.meter span{display:block;height:100%;background:var(--accent);border-radius:99px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.mini div{background:rgba(255,255,255,.08);border-radius:12px;padding:.7rem}
+.mini b{display:block;font-family:var(--display);font-size:1.35rem;font-variant-numeric:tabular-nums}
+.mini small{color:var(--hero-muted);font-size:.75rem}
+.nextup{background:rgba(255,255,255,.08);border-radius:12px;padding:.8rem 1rem;font-size:.92rem}
+.nextup small{display:block;color:var(--hero-muted);font-size:.75rem;margin-bottom:.15rem}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:2rem;padding-block:2.5rem 3rem}}
+
+section{padding-block:4.5rem}
+.section-head{display:grid;gap:.6rem;max-width:44rem;margin-bottom:2.2rem}
+.section-head p{color:var(--muted)}
+
+/* roles */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.role{background:var(--surface);border-radius:var(--r);padding:1.5rem;display:grid;gap:.6rem;align-content:start}
+.role .ic{width:42px;height:42px;border-radius:12px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-family:var(--display);font-weight:700}
+.role p{color:var(--muted);font-size:.95rem}
+@media (max-width:820px){.roles{grid-template-columns:1fr}}
+
+/* demo */
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+@media (max-width:860px){.demo-grid{grid-template-columns:1fr}}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:1.5rem;min-width:0;box-shadow:0 10px 30px -18px rgba(43,45,110,.35)}
+.panel-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem;font-size:.85rem;color:var(--muted)}
+.steps{display:flex;gap:.35rem}
+.steps i{width:28px;height:6px;border-radius:9px;background:var(--surface-2);display:block}
+.steps i.on{background:var(--accent)}
+.steps i.done{background:var(--ok)}
+.q{font-size:1.08rem;font-weight:500;margin-bottom:1rem}
+.opts{display:grid;gap:.55rem}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:12px;padding:.75rem 1rem;font:500 1rem var(--body);cursor:pointer;font-variant-numeric:tabular-nums}
+.opt:hover{border-color:var(--brand)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--accent);background:var(--accent-soft)}
+.feedback{margin-top:1rem;font-size:.95rem;border-radius:12px;padding:.8rem 1rem}
+.feedback.ok{background:var(--ok-soft)}
+.feedback.no{background:var(--accent-soft)}
+.panel .actions{display:flex;justify-content:flex-end;margin-top:1rem}
+.result{display:grid;gap:.9rem}
+.result .big{font-family:var(--display);font-size:2.4rem;font-weight:700;font-variant-numeric:tabular-nums}
+.demo-side{display:grid;gap:1rem}
+.note{background:var(--surface);border-radius:var(--r);padding:1.2rem 1.3rem;display:grid;gap:.4rem}
+.note p{color:var(--muted);font-size:.95rem}
+.styles{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:.45rem .9rem;font:500 .88rem var(--body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+
+/* docente */
+.teacher{display:grid;grid-template-columns:.85fr 1.15fr;gap:2rem;align-items:center}
+@media (max-width:860px){.teacher{grid-template-columns:1fr}}
+.teacher ul{margin:1rem 0 0;padding-left:1.1rem;color:var(--muted);display:grid;gap:.4rem}
+.alerts{display:grid;gap:.75rem}
+.alert{display:grid;grid-template-columns:auto 1fr auto;gap:.9rem;align-items:start;border:1px solid var(--line);border-radius:14px;padding:1rem;background:var(--bg)}
+.sev{font-size:.72rem;font-weight:600;padding:.25rem .55rem;border-radius:999px;white-space:nowrap}
+.sev.high{background:var(--accent-soft);color:var(--accent)}
+.sev.mid{background:var(--warn-soft);color:var(--warn)}
+.sev.low{background:var(--ok-soft);color:var(--ok)}
+.alert b{display:block}
+.alert p{color:var(--muted);font-size:.9rem;margin-top:.2rem}
+.alert .act{font-size:.88rem;margin-top:.45rem}
+.alert button{border:0;background:var(--surface-2);color:var(--fg);border-radius:10px;padding:.45rem .7rem;font:600 .8rem var(--body);cursor:pointer;white-space:nowrap}
+.alert.done{opacity:.55}
+.alert.done button{background:var(--ok-soft);color:var(--ok)}
+@media (max-width:520px){.alert{grid-template-columns:1fr}.alert button{justify-self:start}}
+
+/* evidencia */
+.evidence{background:var(--surface)}
+.ev-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+@media (max-width:860px){.ev-grid{grid-template-columns:1fr}}
+.chart{background:var(--bg);border-radius:18px;padding:1.4rem;min-width:0}
+.chart h3{font-size:1rem;margin-bottom:.2rem}
+.chart .sub{font-size:.82rem;color:var(--muted);margin-bottom:1rem}
+.bars{display:grid;gap:.9rem}
+.bar-row{display:grid;grid-template-columns:8.5rem 1fr 3rem;gap:.8rem;align-items:center;font-size:.9rem}
+.bar-track{height:28px;background:var(--surface);border-radius:8px;overflow:hidden}
+.bar-fill{height:100%;border-radius:8px}
+.bar-row b{font-variant-numeric:tabular-nums;text-align:right}
+.ev-steps{display:grid;gap:1rem;margin-top:1.4rem}
+.ev-step{display:grid;grid-template-columns:2.2rem 1fr;gap:.8rem}
+.ev-step span{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:700;font-family:var(--display)}
+.ev-step p{color:var(--muted);font-size:.95rem}
+.sim{display:inline-block;margin-top:.9rem;font-size:.78rem;color:var(--muted);font-style:italic}
+
+/* piloto */
+.pilot{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+@media (max-width:860px){.pilot{grid-template-columns:1fr}}
+.timeline{display:grid;gap:0;margin-top:1.4rem;border-left:2px solid var(--line);padding-left:1.2rem}
+.tl{position:relative;padding-bottom:1.1rem}
+.tl::before{content:"";position:absolute;left:calc(-1.2rem - 7px);top:.35rem;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.tl b{font-family:var(--display);font-size:.95rem}
+.tl p{color:var(--muted);font-size:.93rem}
+form{display:grid;gap:.9rem}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+@media (max-width:520px){.f2{grid-template-columns:1fr}}
+label{display:grid;gap:.3rem;font-size:.85rem;font-weight:600}
+input,select{font:400 1rem var(--body);padding:.7rem .8rem;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);width:100%;min-width:0}
+.form-note{font-size:.8rem;color:var(--muted)}
+.thanks{background:var(--ok-soft);border-radius:14px;padding:1.2rem;display:grid;gap:.4rem}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding-block:2rem;font-size:.85rem;color:var(--muted)}
+
+/* analítica */
+.ga-btn{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--fg);color:var(--bg);border:0;border-radius:999px;padding:.7rem 1rem;font:600 .85rem var(--body);cursor:pointer;display:flex;gap:.5rem;align-items:center;box-shadow:0 8px 24px -8px rgba(0,0,0,.4)}
+.ga-btn .count{background:var(--accent);color:#fff;border-radius:999px;padding:.05rem .5rem;font-variant-numeric:tabular-nums}
+.ga-panel{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:40;width:min(380px,calc(100vw - 32px));max-height:60vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px -20px rgba(0,0,0,.45);padding:1rem}
+.ga-panel h3{font-size:.95rem}
+.ga-panel .sub{font-size:.78rem;color:var(--muted);margin:.2rem 0 .8rem}
+.ga-list{display:grid;gap:.5rem;font-size:.82rem}
+.ga-item{background:var(--surface);border-radius:10px;padding:.55rem .7rem}
+.ga-item code{font-weight:700;color:var(--brand)}
+.ga-item .p{color:var(--muted);word-break:break-word;font-family:ui-monospace,Menlo,monospace;font-size:.74rem;margin-top:.15rem}
+.ga-item .stage{float:right;font-size:.7rem;font-weight:600;color:var(--accent)}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio"><span class="dot">L</span>LúdikaIA</a>
+    <nav class="links" aria-label="Secciones">
+      <a href="#como">Cómo funciona</a><a href="#demo">Probala</a><a href="#docentes">Docentes</a><a href="#evidencia">Evidencia</a>
+    </nav>
+    <a class="btn btn-accent" href="#piloto" data-ev="cta_pilot_click" data-loc="header">Pedí un piloto</a>
+  </div>
+</header>
+
+<div class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Práctica personalizada con IA para secundaria</p>
+      <h1 style="margin-top:.7rem">Que practiquen más es fácil. <em>Que aprendan más</em> es lo que medimos.</h1>
+      <p class="lead">Cada alumno recibe la práctica que necesita, cada docente sabe a quién ayudar esta semana y cada colegio ve cuánto mejoraron sus alumnos frente a un grupo de control.</p>
+      <div class="ctas">
+        <a class="btn btn-accent" href="#piloto" data-ev="cta_pilot_click" data-loc="hero">Pedí un piloto de 6 semanas</a>
+        <a class="btn btn-ghost" href="#demo" data-ev="cta_demo_click" data-loc="hero">Probá una actividad</a>
+      </div>
+      <p class="fine">Matemática y Lengua · 1° a 5° año · Funciona en celulares y computadoras del colegio</p>
+    </div>
+    <div class="student" aria-label="Ejemplo de vista del alumno">
+      <div class="row"><span class="who">Hola, Martina</span><span class="tag">3° año · Matemática</span></div>
+      <div>
+        <div class="row" style="font-size:.85rem;margin-bottom:.4rem"><span>Fracciones y porcentajes</span><span>72% dominado</span></div>
+        <div class="meter"><span style="width:72%"></span></div>
+      </div>
+      <div class="mini">
+        <div><b>3</b><small>sesiones esta semana</small></div>
+        <div><b>+14</b><small>puntos vs. diagnóstico</small></div>
+        <div><b>2</b><small>temas para repasar</small></div>
+      </div>
+      <div class="nextup"><small>Tu próxima práctica · 8 minutos</small>Sumar fracciones con distinto denominador</div>
+    </div>
+  </div>
+</div>
+
+<section id="como">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Cómo funciona</p>
+      <h2>Una plataforma, tres personas con objetivos distintos</h2>
+      <p>El alumno quiere entender, el docente necesita saber dónde intervenir y el colegio quiere saber si la inversión mejora los resultados.</p>
+    </div>
+    <div class="roles">
+      <div class="role"><span class="ic">A</span><h3>Alumno</h3><p>Ejercicios cortos que se adaptan a sus errores. Si algo le cuesta, la explicación cambia de ejemplo: fútbol, música o cocina, según lo que elija.</p></div>
+      <div class="role"><span class="ic">D</span><h3>Docente</h3><p>Tres alertas por curso por semana, no treinta. Cada una dice qué pasa y qué hacer en la próxima clase.</p></div>
+      <div class="role"><span class="ic">C</span><h3>Colegio</h3><p>Una evaluación al inicio y otra a la semana 6. El informe compara a los cursos que usaron la plataforma con los que no.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Probala</p>
+      <h2>Una práctica de 3 preguntas, como la vería un alumno</h2>
+    </div>
+    <div class="demo-grid">
+      <div class="panel" id="quiz" aria-live="polite"></div>
+      <div class="demo-side">
+        <div class="note">
+          <h3>Elegí cómo te gusta que te expliquen</h3>
+          <p>La pregunta es la misma; cambia el contexto del ejemplo.</p>
+          <div class="styles" role="group" aria-label="Contexto de los ejemplos">
+            <button class="chip" type="button" data-style="futbol" aria-pressed="true">Fútbol</button>
+            <button class="chip" type="button" data-style="musica" aria-pressed="false">Música</button>
+            <button class="chip" type="button" data-style="cocina" aria-pressed="false">Cocina</button>
+          </div>
+        </div>
+        <div class="note">
+          <h3>Lo que medimos acá</h3>
+          <p>No contamos cuántas actividades completa. Miramos si acierta más en el segundo intento, cuánto tarda y si vuelve a practicar en los próximos días.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="docentes" style="padding-top:0">
+  <div class="wrap teacher">
+    <div>
+      <p class="eyebrow">Para docentes</p>
+      <h2 style="margin-top:.6rem">Menos alertas, cada una con una acción para la clase</h2>
+      <ul>
+        <li>Priorizadas por impacto: primero, quién está por dejar de usarla.</li>
+        <li>Cada alerta trae una acción sugerida de 5 minutos.</li>
+        <li>Marcarla como hecha nos dice si la sugerencia sirvió.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="panel-top"><span>3° B · Matemática · Semana 3</span><span id="alertCount">0 de 3 revisadas</span></div>
+      <div class="alerts" id="alerts">
+        <div class="alert" data-id="riesgo_abandono"><span class="sev high">Riesgo alto</span><div><b>4 alumnos no entran hace 6 días</b><p>Venían con 3 sesiones por semana y cortaron en la misma fecha.</p><div class="act">Acción: dedicar los primeros 5 minutos de la clase a practicar juntos en el celular.</div></div><button type="button">Marcar hecha</button></div>
+        <div class="alert" data-id="tema_trabado"><span class="sev mid">Atención</span><div><b>Fracciones con distinto denominador</b><p>El 60% del curso falla el mismo paso: no busca el común denominador.</p><div class="act">Acción: repasar el paso en el pizarrón con un ejemplo antes de la práctica.</div></div><button type="button">Marcar hecha</button></div>
+        <div class="alert" data-id="avance_destacado"><span class="sev low">Avance</span><div><b>Tomás subió 22 puntos desde el diagnóstico</b><p>Practicó todos los días de la semana pasada.</p><div class="act">Acción: proponerle que ayude a un compañero en el próximo trabajo en grupo.</div></div><button type="button">Marcar hecha</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="evidence" id="evidencia">
+  <div class="wrap ev-grid">
+    <div>
+      <p class="eyebrow">Evidencia</p>
+      <h2 style="margin-top:.6rem">¿Entretiene o enseña? Lo medimos con grupo de control</h2>
+      <div class="ev-steps">
+        <div class="ev-step"><span>1</span><div><h3>Diagnóstico inicial</h3><p>Todos los cursos rinden la misma evaluación e
