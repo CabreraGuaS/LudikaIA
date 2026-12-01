@@ -285,4 +285,184 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;
       <p class="eyebrow">Evidencia</p>
       <h2 style="margin-top:.6rem">¿Entretiene o enseña? Lo medimos con grupo de control</h2>
       <div class="ev-steps">
-        <div class="ev-step"><span>1</span><div><h3>Diagnóstico inicial</h3><p>Todos los cursos rinden la misma evaluación e
+        <div class="ev-step"><span>1</span><div><h3>Diagnóstico inicial</h3><p>Todos los cursos rinden la misma evaluación en la semana 1.</p></div></div>
+        <div class="ev-step"><span>2</span><div><h3>Seis semanas de uso</h3><p>Algunos cursos usan LúdikaIA y otros siguen con su práctica habitual.</p></div></div>
+        <div class="ev-step"><span>3</span><div><h3>Comparación final</h3><p>Repetimos la evaluación y comparamos la mejora de ambos grupos.</p></div></div>
+      </div>
+    </div>
+    <div class="chart">
+      <h3>Mejora promedio entre semana 1 y semana 6</h3>
+      <p class="sub">Puntos sobre 100 en la evaluación diagnóstica</p>
+      <div class="bars">
+        <div class="bar-row"><span>Uso regular de LúdikaIA</span><div class="bar-track"><div class="bar-fill" style="width:72%;background:var(--accent)"></div></div><b>+18</b></div>
+        <div class="bar-row"><span>Uso esporádico</span><div class="bar-track"><div class="bar-fill" style="width:36%;background:var(--brand)"></div></div><b>+9</b></div>
+        <div class="bar-row"><span>Grupo de control</span><div class="bar-track"><div class="bar-fill" style="width:28%;background:var(--muted)"></div></div><b>+7</b></div>
+      </div>
+      <span class="sim">Datos simulados con fines académicos.</span>
+    </div>
+  </div>
+</section>
+
+<section id="piloto">
+  <div class="wrap pilot">
+    <div>
+      <p class="eyebrow">Para colegios</p>
+      <h2 style="margin-top:.6rem">Un piloto de 6 semanas que termina con un informe de impacto</h2>
+      <div class="timeline">
+        <div class="tl"><b>Semana 0</b><p>Elegimos con el colegio los cursos que usan la plataforma y los de control.</p></div>
+        <div class="tl"><b>Semana 1</b><p>Evaluación diagnóstica y capacitación de 1 hora para docentes.</p></div>
+        <div class="tl"><b>Semanas 2 a 5</b><p>Uso en clase y en casa, con alertas semanales para cada docente.</p></div>
+        <div class="tl"><b>Semana 6</b><p>Evaluación final e informe para la dirección: mejora, uso y alertas atendidas.</p></div>
+      </div>
+    </div>
+    <div class="panel" id="formPanel">
+      <form id="pilotForm" novalidate>
+        <h3>Pedí un piloto para tu colegio</h3>
+        <div class="f2">
+          <label for="f-name">Nombre y apellido<input id="f-name" name="name" required autocomplete="name"></label>
+          <label for="f-role">Rol<select id="f-role" name="role" required><option value="">Elegí una opción</option><option>Directivo/a</option><option>Coordinador/a pedagógico/a</option><option>Docente</option><option>Otro</option></select></label>
+        </div>
+        <label for="f-school">Colegio<input id="f-school" name="school" required></label>
+        <div class="f2">
+          <label for="f-prov">Provincia<select id="f-prov" name="prov" required><option value="">Elegí una provincia</option><option>Buenos Aires</option><option>CABA</option><option>Córdoba</option><option>Santa Fe</option><option>Mendoza</option><option>Otra</option></select></label>
+          <label for="f-students">Alumnos de secundaria<select id="f-students" name="students" required><option value="">Elegí un rango</option><option>Menos de 200</option><option>200 a 500</option><option>Más de 500</option></select></label>
+        </div>
+        <label for="f-email">Email institucional<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+        <p class="form-note" id="formError" hidden>Completá todos los campos con un email válido para enviar la solicitud.</p>
+        <button class="btn btn-accent" type="submit" style="justify-self:start">Enviar solicitud</button>
+        <p class="form-note">Prototipo académico: el formulario no envía datos a ningún lado.</p>
+      </form>
+      <div class="thanks" id="thanks" hidden>
+        <h3>Solicitud recibida</h3>
+        <p>En un caso real, el equipo te escribiría en 48 horas para coordinar la semana 0. En este prototipo, el envío solo registra el evento de conversión.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>LúdikaIA · Prototipo académico del Grupo 2 · MIM228 Datos como centro del negocio tecnológico y digital, UdeSA</span>
+    <span>Todas las cifras son simuladas</span>
+  </div>
+</footer>
+
+<button class="ga-btn" id="gaBtn" type="button" aria-expanded="false" aria-controls="gaPanel">Eventos GA4 <span class="count" id="gaCount">0</span></button>
+<div class="ga-panel" id="gaPanel" hidden>
+  <h3>Eventos que mediría GA4</h3>
+  <p class="sub">Así quedaría instrumentado el recorrido: visita, interacción, intención, conversión y retorno.</p>
+  <div class="ga-list" id="gaList"></div>
+</div>
+
+<script>
+(function(){
+  const list=document.getElementById('gaList'), count=document.getElementById('gaCount');
+  let n=0;
+  const STAGE={page_view:'Visita',session_start:'Visita',return_visit:'Retorno',cta_demo_click:'Interacción',start_activity:'Interacción',answer_question:'Interacción',change_example_style:'Interacción',complete_activity:'Interacción',scroll_section:'Interacción',teacher_alert_done:'Interacción',cta_pilot_click:'Intención',form_start:'Intención',generate_lead:'Conversión'};
+  function track(name,params){
+    params=Object.assign({},params||{});
+    n++; count.textContent=n;
+    const el=document.createElement('div'); el.className='ga-item';
+    const ps=Object.entries(params).map(([k,v])=>k+': '+v).join(' · ');
+    el.innerHTML='<span class="stage"></span><code></code><div class="p"></div>';
+    el.querySelector('.stage').textContent=STAGE[name]||'';
+    el.querySelector('code').textContent=name;
+    el.querySelector('.p').textContent=ps||'sin parámetros';
+    list.prepend(el);
+  }
+  window.track=track;
+  const src={source:'chat_clase',medium:'referral',campaign:'presentacion_mim228'};
+  track('page_view',Object.assign({page:'/'},src));
+  let returning=false;
+  try{returning=!!localStorage.getItem('ludika_seen');localStorage.setItem('ludika_seen','1');}catch(e){}
+  track(returning?'return_visit':'session_start',{visitor_type:returning?'returning':'new'});
+
+  const btn=document.getElementById('gaBtn'), panel=document.getElementById('gaPanel');
+  btn.addEventListener('click',()=>{panel.hidden=!panel.hidden;btn.setAttribute('aria-expanded',String(!panel.hidden));});
+
+  document.querySelectorAll('[data-ev]').forEach(a=>a.addEventListener('click',()=>track(a.dataset.ev,{location:a.dataset.loc})));
+
+  const seen=new Set();
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen.has(e.target.id)){seen.add(e.target.id);track('scroll_section',{section:e.target.id});}}),{threshold:.4});
+    ['como','demo','docentes','evidencia','piloto'].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el);});
+  }
+
+  // demo
+  const CTX={
+    futbol:[
+      {q:'Un equipo ganó 3 de los 4 partidos del mes. ¿Qué fracción de partidos ganó?',o:['3/4','4/3','1/4','3/7'],a:0,h:'Arriba van los partidos ganados y abajo el total jugado.'},
+      {q:'Un delantero convirtió 1/2 de sus penales en mayo y 1/4 en junio. ¿Cuánto suman esas dos fracciones?',o:['2/6','3/4','1/6','2/4'],a:1,h:'Pasá 1/2 a cuartos: 1/2 = 2/4. Después sumá los numeradores.'},
+      {q:'De 20 tiros al arco, 5 fueron gol. ¿Qué porcentaje de efectividad tuvo?',o:['5%','20%','25%','40%'],a:2,h:'5 de 20 es lo mismo que 1 de 4. ¿Cuánto es 1/4 de 100?'}],
+    musica:[
+      {q:'Una playlist tiene 4 canciones y 3 son de rock. ¿Qué fracción es de rock?',o:['3/4','4/3','1/4','3/7'],a:0,h:'Arriba van las canciones de rock y abajo el total.'},
+      {q:'En un compás, una blanca dura 1/2 y una negra 1/4. ¿Cuánto duran juntas?',o:['2/6','3/4','1/6','2/4'],a:1,h:'Pasá 1/2 a cuartos: 1/2 = 2/4. Después sumá los numeradores.'},
+      {q:'De 20 canciones escuchadas, 5 fueron de cumbia. ¿Qué porcentaje es cumbia?',o:['5%','20%','25%','40%'],a:2,h:'5 de 20 es lo mismo que 1 de 4. ¿Cuánto es 1/4 de 100?'}],
+    cocina:[
+      {q:'Una pizza está cortada en 4 porciones y comiste 3. ¿Qué fracción comiste?',o:['3/4','4/3','1/4','3/7'],a:0,h:'Arriba van las porciones que comiste y abajo el total.'},
+      {q:'Una receta lleva 1/2 taza de leche y 1/4 taza de agua. ¿Cuánto líquido lleva en total?',o:['2/6','3/4','1/6','2/4'],a:1,h:'Pasá 1/2 a cuartos: 1/2 = 2/4. Después sumá los numeradores.'},
+      {q:'De 20 empanadas, 5 son de verdura. ¿Qué porcentaje son de verdura?',o:['5%','20%','25%','40%'],a:2,h:'5 de 20 es lo mismo que 1 de 4. ¿Cuánto es 1/4 de 100?'}]
+  };
+  let style='futbol', i=0, firstTry=0, attempts=0, started=false, answered=false;
+  const quiz=document.getElementById('quiz');
+  function render(){
+    if(i>=3){
+      track('complete_activity',{topic:'fracciones',first_try_correct:firstTry+'/3',example_style:style});
+      quiz.innerHTML='<div class="result"><span class="eyebrow">Práctica terminada</span><div class="big">'+firstTry+' de 3</div><p>acertadas en el primer intento.</p><div class="nextup" style="background:var(--surface)"><small style="color:var(--muted)">Recomendación para mañana · 8 minutos</small>'+(firstTry===3?'Fracciones equivalentes en problemas de dos pasos':'Repaso de suma de fracciones con distinto denominador')+'</div><div class="actions" style="justify-content:flex-start"><button class="btn btn-brand" type="button" id="again">Volver a empezar</button></div></div>';
+      document.getElementById('again').onclick=()=>{i=0;firstTry=0;started=false;render();};
+      return;
+    }
+    const it=CTX[style][i]; attempts=0; answered=false;
+    quiz.innerHTML='<div class="panel-top"><span>Fracciones y porcentajes · Pregunta '+(i+1)+' de 3</span><span class="steps">'+[0,1,2].map(k=>'<i class="'+(k<i?'done':k===i?'on':'')+'"></i>').join('')+'</span></div><p class="q"></p><div class="opts"></div><div id="fb"></div><div class="actions"></div>';
+    quiz.querySelector('.q').textContent=it.q;
+    const opts=quiz.querySelector('.opts');
+    it.o.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=t;b.onclick=()=>answer(k,b);opts.appendChild(b);});
+  }
+  function answer(k,b){
+    if(answered)return;
+    const it=CTX[style][i]; attempts++;
+    if(!started){started=true;track('start_activity',{topic:'fracciones',example_style:style});}
+    const fb=document.getElementById('fb'), ok=k===it.a;
+    track('answer_question',{question:i+1,correct:ok,attempt:attempts});
+    if(ok){
+      answered=true; if(attempts===1)firstTry++;
+      b.classList.add('right');
+      fb.className='feedback ok'; fb.textContent=attempts===1?'¡Bien! Correcto al primer intento.':'Correcto. Lo resolviste con la pista.';
+      const act=quiz.querySelector('.actions'); const nx=document.createElement('button'); nx.type='button'; nx.className='btn btn-brand'; nx.textContent=i<2?'Siguiente':'Ver resultado'; nx.onclick=()=>{i++;render();}; act.appendChild(nx); nx.focus();
+    }else{
+      b.classList.add('wrong'); b.disabled=true;
+      fb.className='feedback no'; fb.textContent='Todavía no. Pista: '+it.h;
+    }
+  }
+  document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+    style=c.dataset.style;
+    document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===c)));
+    track('change_example_style',{example_style:style});
+    if(i<3)render();
+  }));
+  render();
+
+  // alertas docentes
+  const ac=document.getElementById('alertCount');
+  document.querySelectorAll('.alert button').forEach(b=>b.addEventListener('click',()=>{
+    const al=b.closest('.alert'); if(al.classList.contains('done'))return;
+    al.classList.add('done'); b.textContent='Hecha';
+    const d=document.querySelectorAll('.alert.done').length; ac.textContent=d+' de 3 revisadas';
+    track('teacher_alert_done',{alert_type:al.dataset.id,reviewed:d+'/3'});
+  }));
+
+  // formulario
+  const form=document.getElementById('pilotForm'); let fs=false;
+  form.addEventListener('input',()=>{if(!fs){fs=true;track('form_start',{form:'pilot_request'});}});
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const err=document.getElementById('formError');
+    if(!form.checkValidity()){err.hidden=false;return;}
+    err.hidden=true;
+    track('generate_lead',{form:'pilot_request',role:form.role.value,students:form.students.value,province:form.prov.value});
+    form.hidden=true; document.getElementById('thanks').hidden=false;
+  });
+})();
+</script>
+
+</body></html>
